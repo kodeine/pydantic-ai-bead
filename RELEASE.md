@@ -1,15 +1,27 @@
 # Release checklist
 
-- [ ] Confirm the production compatibility walk passed and record the checked commit.
-- [ ] Check that `pydantic-ai-bead` is available on PyPI and record the release version.
-- [ ] From a clean checkout on bead, run `uv sync --locked`, `uv run pytest`,
-  `uv build` and `uv run twine check --strict dist/*`.
-- [ ] Make `kodeine/pydantic-ai-bead` public at release time and verify that the
-  README and package metadata point to it.
-- [ ] The operator uses the bead team's PyPI publishing account, with permission
-  to create the project for the first release or the Owner/Maintainer role on the
-  existing project. Provide a PyPI API token through `UV_PUBLISH_TOKEN` and run
-  `uv publish dist/*` with only this version's wheel and source distribution
-  in `dist/`.
-- [ ] Confirm the version appears on PyPI and install it from PyPI in a clean
-  bead sandbox.
+- [ ] Confirm the production compatibility walk passed for the package being released.
+- [ ] Confirm the release version in `pyproject.toml` matches the release tag.
+      Use `v0.1.0` for version `0.1.0`.
+- [ ] From a clean checkout, run `uv sync --locked`, `uv run --locked pytest`,
+      `uv build`, and `uv run --locked twine check --strict dist/*`.
+- [ ] The operator signs in to the PyPI account that will own
+      `pydantic-ai-bead`. For the first release, add a [pending trusted
+      publisher](https://pypi.org/manage/account/publishing/). For later
+      releases, manage the publisher under the existing PyPI project.
+
+  | Field | Value |
+  | --- | --- |
+  | PyPI project name | `pydantic-ai-bead` |
+  | GitHub owner | `kodeine` |
+  | Repository name | `pydantic-ai-bead` |
+  | Workflow name | `release.yml` |
+  | Environment name | `pypi` |
+
+- [ ] Publish a normal GitHub release for the version tag. From a clean
+      checkout of the intended commit, the command for the first release is
+      `gh release create v0.1.0 --target "$(git rev-parse HEAD)" --generate-notes`.
+      The release workflow builds the distributions and sends them to PyPI
+      with Trusted Publishing.
+- [ ] Check the result at <https://pypi.org/project/pydantic-ai-bead/> and
+      install the published version with `pip install pydantic-ai-bead==0.1.0`.
