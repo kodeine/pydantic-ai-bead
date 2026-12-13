@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-bead"
+version = "0.1.0"
+description = "bead sandboxes for Pydantic AI Harness"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "bead"}]
+dependencies = [
+    "e2b>=2.48,<3",
+    "pydantic-ai-harness[e2b]>=0.81,<0.82",
+]
+
+[project.urls]
+Homepage = "https://bead.run"
+Documentation = "https://github.com/kodeine/pydantic-ai-bead#readme"
+Source = "https://github.com/kodeine/pydantic-ai-bead"
+Issues = "https://github.com/kodeine/pydantic-ai-bead/issues"
+
+[project.entry-points."pydantic_ai.capabilities"]
+BeadSandbox = "pydantic_ai_bead:BeadSandbox"
+
+[dependency-groups]
+dev = ["pydantic-ai-slim[spec]", "pytest", "ruff", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_bead"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/LICENSE", "/README.md", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
